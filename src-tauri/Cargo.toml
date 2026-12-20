@@ -28,21 +28,21 @@ serde = { version = "1", features = ["derive"] }
 # reescribe ficheros DEL USUARIO (settings.json, .credentials.json); sin esto
 # serde_json los guardaba con las claves en orden alfabético.
 serde_json = { version = "1", features = ["preserve_order"] }
-notify = "8"
+notify = "9"
 tokio = { version = "1", features = ["full"] }
 chrono = { version = "0.4", features = ["serde"] }
 reqwest = { version = "0.13", features = ["json", "form"] }
 # Edición TOML que PRESERVA comentarios y formato: el `config.toml` de Kimi Code
 # es del usuario (lleva su api_key y sus secciones), así que los hooks se inyectan
 # de forma quirúrgica, nunca re-serializando con un parser que pierda el formato.
-toml_edit = "0.22"
+toml_edit = "0.25"
 
 # Solo Windows: SetWindowPos para aplicar posición + tamaño en UNA operación
 # atómica del SO (cambio de modo píldora↔completo perfectamente fluido, sin frame
 # intermedio). Misma versión que usa Tauri para reutilizar su tipo HWND sin
 # conflictos. En macOS/Linux se usa el fallback de dos pasos (sin esta dependencia).
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_UI_WindowsAndMessaging",
     # timeBeginPeriod/timeEndPeriod: sube la resolución del temporizador durante
@@ -59,7 +59,7 @@ windows = { version = "0.62", features = [
 # a `.credentials.json` en un directorio temporal; `serial_test` serializa los
 # tests que tocan variables de entorno globales (HOME / QUOTAL_*_URL).
 [dev-dependencies]
-httpmock = "0.8"
+httpmock = "0.9"
 tempfile = "3"
 serial_test = "4"
 
